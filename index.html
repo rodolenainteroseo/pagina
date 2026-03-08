@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Nodo 3D Interactivo</title>
+
+  <!-- Librerías CDN confiables -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/impress.js@1.1.0/js/impress.min.js"></script>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "default" });
+    document.addEventListener("DOMContentLoaded", () => impress().init());
+  </script>
+
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #fff; }
+    h1, h2 { text-align: center; }
+    .step { text-align: center; padding: 40px; border: 2px solid #fff; border-radius: 10px; background: #222; width: 500px; margin: auto; }
+    a { color: #4fc3f7; text-decoration: underline; cursor: pointer; }
+    img, video { max-width: 90%; margin-top: 20px; border-radius: 8px; display: block; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+
+<h1>Portfolio Nodo 3D Interactivo</h1>
+
+<div id="impress">
+
+  <!-- Nodo 1 -->
+  <div id="nodo1" class="step" data-x="0" data-y="0" data-z="0">
+    <h2>Nodo 1</h2>
+    <p>Foto 1</p>
+    <img src="media/foto1.jpg" alt="Foto 1">
+    <p><a href="#nodo2">Ir a Nodo 2</a> | <a href="#nodo3">Ir a Nodo 3</a></p>
+  </div>
+
+  <!-- Nodo 2 -->
+  <div id="nodo2" class="step" data-x="1000" data-y="0" data-z="0" data-rotate-y="90">
+    <h2>Nodo 2</h2>
+    <p>Foto 2 y Foto 3</p>
+    <img src="media/foto2.jpg" alt="Foto 2">
+    <img src="media/foto3.jpg" alt="Foto 3">
+    <p><a href="#nodo1">Volver a Nodo 1</a> | <a href="#nodo3">Ir a Nodo 3</a></p>
+  </div>
+
+  <!-- Nodo 3 -->
+  <div id="nodo3" class="step" data-x="500" data-y="1000" data-z="500" data-rotate-x="45">
+    <h2>Nodo 3</h2>
+    <p>Foto 4 y Video 1</p>
+    <img src="media/foto4.jpg" alt="Foto 4">
+    <video controls>
+      <source src="media/video1.mp4" type="video/mp4">
+    </video>
+    <p><a href="#nodo1">Volver a Nodo 1</a> | <a href="#nodo2">Volver a Nodo 2</a></p>
+  </div>
+
+</div>
+
+<!-- Grafo visual opcional Mermaid -->
+<div class="mermaid">
+graph TD
+  Nodo1["Nodo 1"] --> Nodo2["Nodo 2"]
+  Nodo2 --> Nodo3["Nodo 3"]
+  Nodo3 --> Nodo1
+  click Nodo1 "#nodo1"
+  click Nodo2 "#nodo2"
+  click Nodo3 "#nodo3"
+</div>
+
+</body>
+</html>
